@@ -1,0 +1,76 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --premium-bg: #0b0b0b;
+  --premium-section: #181818;
+  --premium-ivory: #f8f8f5;
+  --premium-gold: #c8a96a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background: var(--premium-bg);
+  color: var(--premium-ivory);
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-display {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.glass-cta {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(8px);
+}
+
+.gold-btn {
+  background: rgba(200, 169, 106, 0.08);
+  border: 1px solid var(--premium-gold);
+  color: var(--premium-gold);
+}
+
+.gold-btn:hover {
+  background: rgba(200, 169, 106, 0.18);
+}
+
+.lightbox-backdrop {
+  background: rgba(5, 5, 5, 0.88);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 700ms ease,
+    transform 700ms ease;
+}
+
+.reveal.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-slide {
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+}
