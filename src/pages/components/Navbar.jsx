@@ -49,12 +49,6 @@ export default function Navbar() {
               Categories
             </a>
             <a
-              href="#services"
-              className="text-premium-ivory/90 hover:text-premium-ivory transition font-medium"
-            >
-              Services
-            </a>
-            <a
               href="#packages"
               className="text-premium-ivory/90 hover:text-premium-ivory transition font-medium"
             >

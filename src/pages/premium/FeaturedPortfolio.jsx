@@ -4,28 +4,28 @@ import "yet-another-react-lightbox/styles.css";
 
 const images = [
   {
-    src: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1600&q=80",
-    alt: "Luxury wedding portrait",
+    src: "/wedding.jpg",
+    alt: "Wedding showcase portrait",
   },
   {
-    src: "https://images.unsplash.com/photo-1519741347686-c1e4fd6b3f44?auto=format&fit=crop&w=1600&q=80",
-    alt: "Elegant bridal moment",
+    src: "/bride.jpg",
+    alt: "Bridal showcase moment",
   },
   {
-    src: "https://images.unsplash.com/photo-1492691527719-9d1e6f1b4b61?auto=format&fit=crop&w=1600&q=80",
-    alt: "Couple portrait",
+    src: "/girlweding.jpg",
+    alt: "Wedding portrait",
   },
   {
-    src: "https://images.unsplash.com/photo-1529634786662-1c0a7f6e4e84?auto=format&fit=crop&w=1600&q=80",
-    alt: "Celebration table details",
+    src: "/ring.jpg",
+    alt: "Ring detail",
   },
   {
-    src: "https://images.unsplash.com/photo-1507914372368-b14b2e4f2ddf?auto=format&fit=crop&w=1600&q=80",
-    alt: "Romantic ceremony scene",
+    src: "/wedblack.jpg",
+    alt: "Wedding ceremony scene",
   },
   {
-    src: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80",
-    alt: "Cinematic wedding scene",
+    src: "/edsit.jpg",
+    alt: "Editorial wedding scene",
   },
 ];
 
@@ -35,17 +35,25 @@ export default function FeaturedPortfolio() {
   return (
     <section id="portfolio" className="py-20 reveal">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="mb-8">
-          <p className="uppercase tracking-[0.35em] text-xs text-premium-gold mb-3">
-            Portfolio
+        <div className="mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="uppercase tracking-[0.35em] text-xs text-premium-gold mb-3">
+              Portfolio
+            </p>
+            <h2 className="text-4xl md:text-5xl font-display">Featured Work</h2>
+          </div>
+          <p className="text-sm text-gray-300 md:whitespace-nowrap">
+            Swipe to browse
           </p>
-          <h2 className="text-4xl md:text-5xl font-display">Featured Work</h2>
         </div>
-        <div className="columns-1 md:columns-2 lg:columns-3 gap-4 space-y-4">
+        <div
+          className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory touch-pan-x [&::-webkit-scrollbar]:hidden"
+          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+        >
           {images.map((image, i) => (
             <div
               key={i}
-              className="break-inside-avoid rounded-lg overflow-hidden shadow-soft-lg"
+              className="snap-start shrink-0 w-[84%] sm:w-[62%] lg:w-[38%] rounded-2xl overflow-hidden shadow-soft-lg"
             >
               <button
                 onClick={() => setLightbox({ open: true, idx: i })}
@@ -53,7 +61,7 @@ export default function FeaturedPortfolio() {
               >
                 <img
                   src={image.src}
-                  className="w-full h-auto transform group-hover:scale-105 transition duration-700"
+                  className="w-full h-[420px] object-cover transform group-hover:scale-105 transition duration-700"
                   alt={image.alt}
                 />
               </button>

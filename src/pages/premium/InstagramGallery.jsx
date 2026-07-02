@@ -1,9 +1,9 @@
 export default function InstagramGallery() {
   const imgs = [
-    "https://images.unsplash.com/photo-1523438097201-512ae7d59b4c?auto=format&fit=crop&w=1200&q=80",
-    "https://images.unsplash.com/photo-1529634786662-1c0a7f6e4e84?auto=format&fit=crop&w=1200&q=80",
-    "https://images.unsplash.com/photo-1507914372368-b14b2e4f2ddf?auto=format&fit=crop&w=1200&q=80",
-    "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80",
+    "/grad.jpg",
+    "/gradend.jpg",
+    "/gradframe.jpg",
+    "/gradstand.jpg",
   ];
   return (
     <section className="py-16 px-6 reveal">

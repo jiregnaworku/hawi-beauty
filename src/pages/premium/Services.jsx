@@ -1,29 +1,41 @@
-import { Heart, Gift, Users, GraduationCap } from "lucide-react";
+import { Baby, Gift, GraduationCap, Heart } from "lucide-react";
 
 const services = [
   {
     icon: Heart,
-    title: "Wedding Storytelling",
-    description:
-      "Elegant, cinematic coverage for intimate ceremonies and lavish destination weddings.",
+    title: "Wedding Package",
+    options: [
+      "Package 1 - Studio + makeup + 20 soft copies + 20x30 board (1) - 7,000 ETB",
+      "Package 2 - Studio + makeup + 40 soft copies + 40x60 board (1) - 12,000 ETB",
+      "Package 3 - Studio + makeup + 60 soft copies + album 10 pages - 18,000 ETB",
+    ],
   },
   {
     icon: Gift,
-    title: "Birthday Celebrations",
-    description:
-      "Refined coverage for milestone birthdays with portraits, candids, and atmosphere.",
-  },
-  {
-    icon: Users,
-    title: "Baby Shower Moments",
-    description:
-      "Soft, emotional imagery for one of the most meaningful chapters in family life.",
+    title: "Birthday Package",
+    options: [
+      "Package 1 - Studio + makeup + 15 soft copies + 20x30 board (1) - 4,000 ETB",
+      "Package 2 - Studio + makeup + 30 soft copies + 20x30 board (2) - 6,500 ETB",
+      "Package 3 - Studio + makeup + 50 soft copies + album 8 pages - 10,000 ETB",
+    ],
   },
   {
     icon: GraduationCap,
-    title: "Graduation Portraits",
-    description:
-      "Polished editorial portraits for students and families celebrating a proud achievement.",
+    title: "Graduation Package",
+    options: [
+      "Package 1 - Studio + makeup + 15 soft copies + 20x30 board (1) - 4,000 ETB",
+      "Package 2 - Studio + makeup + 50 soft copies + 40x60 board (1) - 12,000 ETB",
+      "Package 3 - Studio + makeup + 70 soft copies + 40x80 board (1) + 20x30 board (1) + album 10 pages - 18,000 ETB",
+    ],
+  },
+  {
+    icon: Baby,
+    title: "Baby Shower Package",
+    options: [
+      "Package 1 - Studio + makeup + 20 soft copies + 20x30 board (1) - 5,000 ETB",
+      "Package 2 - Studio + makeup + 35 soft copies + 40x60 board (1) - 8,500 ETB",
+      "Package 3 - Studio + makeup + 50 soft copies + album 10 pages - 13,000 ETB",
+    ],
   },
 ];
 
@@ -37,12 +49,12 @@ export default function Services() {
               Services
             </p>
             <h2 className="text-4xl md:text-5xl font-display">
-              Photography with presence and restraint
+              Real Event Packages in ETB
             </h2>
           </div>
           <p className="max-w-xl text-gray-300">
-            Every package is crafted around your event so the final gallery
-            feels personal, elevated, and emotionally honest.
+            Wedding, graduation, birthday, and baby shower packages with clear
+            options and prices.
           </p>
         </div>
 
@@ -58,7 +70,14 @@ export default function Services() {
                   <Icon className="w-5 h-5 text-premium-gold" />
                 </div>
                 <h3 className="text-2xl font-display mb-3">{service.title}</h3>
-                <p className="text-gray-300 leading-7">{service.description}</p>
+                <ul className="space-y-3 text-gray-300 leading-7 text-sm md:text-base">
+                  {service.options.map((option) => (
+                    <li key={option} className="flex gap-2 items-start">
+                      <span className="mt-2 h-1.5 w-1.5 rounded-full bg-premium-gold" />
+                      <span>{option}</span>
+                    </li>
+                  ))}
+                </ul>
               </article>
             );
           })}
